@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel Sawyer — Software Engineer</title>
+<meta name="claude:search" content="Personal single-page website for Samuel Sawyer, a senior software engineer. Shows a short intro, experience, side projects and skills. Light blue palette with navy highlights and a small clickable pixel grid. Similar to a trimmed-down online resume or developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e8f1f9; --surface:#f6fafd; --ink:#16263d; --muted:#4f6580; --line:#c3d6e8;
+  --accent:#1c3d6e; --accent-ink:#f6fafd; --cell:#cfe0f0;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1b2c; --surface:#16273d; --ink:#e3eef9; --muted:#9bb2cb; --line:#26405e;
+    --accent:#8fbbea; --accent-ink:#0f1b2c; --cell:#1d3350;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1b2c; --surface:#16273d; --ink:#e3eef9; --muted:#9bb2cb; --line:#26405e;
+  --accent:#8fbbea; --accent-ink:#0f1b2c; --cell:#1d3350;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans)}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.mark{font:500 15px var(--mono);text-decoration:none;letter-spacing:.02em}
+.mark b{background:var(--accent);color:var(--accent-ink);padding:2px 7px;margin-right:8px;font-weight:500}
+nav a{font:400 14px var(--mono);text-decoration:none;color:var(--muted);margin-left:22px}
+nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.hero{padding:72px 0 64px}
+.eyebrow{font:500 13px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+h1{font:600 clamp(40px,6vw,60px)/1.05 var(--serif);margin:0 0 20px;letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--ink);max-width:34em;margin:0 0 26px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:500 14px var(--mono);text-decoration:none;padding:9px 16px;border:1px solid var(--accent)}
+.btn.solid{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.grid-wrap{width:100%;max-width:360px}
+#px{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#px button{aspect-ratio:1;border:0;padding:0;background:var(--cell);cursor:pointer}
+#px button.on{background:var(--accent)}
+.caption{font:400 12px var(--mono);color:var(--muted);margin:12px 0 0}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:600 30px/1.2 var(--serif);margin:0 0 32px;display:flex;align-items:baseline;gap:14px}
+h2 small{font:400 13px var(--mono);color:var(--muted)}
+.job{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:0 0 30px}
+.when{font:400 13px/1.6 var(--mono);color:var(--muted);padding-top:5px}
+.job h3{font:600 19px/1.35 var(--sans);margin:0}
+.job .org{color:var(--muted);margin:0 0 8px;font-size:15px}
+.job p{margin:0;max-width:40em}
+.job.now h3::after{content:"current";font:500 11px var(--mono);background:var(--accent);color:var(--accent-ink);padding:2px 7px;margin-left:10px;vertical-align:2px;letter-spacing:.04em}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);padding:24px}
+.card h3{font:600 20px/1.3 var(--serif);margin:0 0 4px}
+.stack{font:400 12px/1.6 var(--mono);color:var(--muted);margin:0 0 12px}
+.card p{margin:0 0 14px;font-size:16px}
+.card a.l{font:500 13px var(--mono);margin-right:16px;text-underline-offset:4px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cols h3{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{padding:5px 0;border-bottom:1px solid var(--line);font-size:16px}
+.interests{max-width:40em;margin:0 0 0}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font:400 13px var(--mono);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:48px 0 40px}
+  .grid-wrap{justify-self:start;max-width:300px}
+  .job{grid-template-columns:1fr;gap:4px}
+  .cards,.cols{grid-template-columns:1fr}
+  nav a{margin-left:14px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top"><b>SS</b>samuel sawyer</a>
+  <nav><a href="#experience">experience</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#interests">interests</a></nav>
+</div></header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Hillsborough, North Carolina</p>
+      <h1>Samuel Sawyer</h1>
+      <p class="lede">Senior software engineer with twenty years of building the web applications people at a business school rely on every day. Lately I’m spending my evenings wiring LLMs into small projects and seeing what breaks.</p>
+      <div class="links">
+        <a class="btn solid" href="mailto:sam.sawyer.dev@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/qsopht">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/sam-sawyer-dev">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <h2>Experience <small>the short version</small></h2>
+    <div class="job now">
+      <div class="when">Oct 2006 – present</div>
+      <div><h3>Applications Analyst / Software Engineer</h3>
+      <p class="org">UNC Chapel Hill, Kenan-Flagler Business School</p>
+      <p>Full-stack work in C#, Angular, TypeScript and SQL Server, working directly with faculty and staff to turn requirements into shipped software. I build the REST APIs behind several internal apps, keep critical production systems healthy, and now add LLM-powered features for faculty and PhD student research. Fully remote on a distributed team for over five years.</p></div>
+    </div>
+    <div class="job">
+      <div class="when">Feb 2004 – Oct 2006</div>
+      <div><h3>Programmer</h3>
+      <p class="org">Telehealth Services, Garner NC</p>
+      <p>Built front-end features in ASP.NET for hospital patient education and entertainment systems, and installed and supported them on site at healthcare facilities.</p></div>
+    </div>
+    <div class="job">
+      <div class="when">Jan – Aug 2003</div>
+      <div><h3>Internship</h3>
+      <p class="org">Walt Disney World, Magic Kingdom</p>
+      <p>Operations at one of the busiest attractions in the world. Good practice at staying calm and being clear when things move fast.</p></div>
+    </div>
+    <div class="job">
+      <div class="when">Education</div>
+      <div><h3>University of North Carolina at Wilmington</h3>
+      <p class="org">B.S. Computer Science · B.S. Business Administration, Information Systems</p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Side projects <small>mostly AI, mostly for learning</small></h2>
+    <div class="cards">
+      <article class="card">
+        <h3>BlogAI</h3>
+        <p class="stack">Node.js · MySQL · Claude API · Railway</p>
+        <p>Give it a topic and it writes a post, scores its own quality, and stores the result. The scores feed back into new versions of the prompt.</p>
+        <a class="l" href="https://samai.up.railway.app/">Live site</a>
+      </article>
+      <article class="card">
+        <h3>Storybook</h3>
+        <p class="stack">Node.js · Claude API · Railway</p>
+        <p>Two independent LLM agents write a story together, one drafting and one critiquing, over several rounds.</p>
+        <a class="l" href="https://chatter-production-6644.up.railway.app">Demo</a><a class="l" href="https://github.com/qsopht/chatter">Code</a>
+      </article>
+      <article class="card">
+        <h3>PixelBattle</h3>
+        <p class="stack">Angular · Node.js · AWS Lambda, S3, API Gateway, CloudFront</p>
+        <p>A shared pixel canvas where everyone sees changes in real time. Built to learn AWS properly, with deploys from the CLI.</p>
+        <span class="stack" style="margin:0">Demo retired</span>
+      </article>
+      <article class="card">
+        <h3>Mobile RPG <span style="font:500 11px var(--mono);color:var(--muted)">in progress</span></h3>
+        <p class="stack">Unity · C# · NestJS · PostgreSQL · Redis · Docker</p>
+        <p>An AI-flavored mobile game, and my excuse to learn Unity, Redis and Google sign-in.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="cols">
+      <div><h3>Build</h3><ul><li>C# / .NET</li><li>TypeScript / Angular</li><li>Node.js</li><li>SQL Server, REST APIs</li></ul></div>
+      <div><h3>AI</h3><ul><li>Claude, OpenAI, Azure OpenAI</li><li>Claude Code, GitHub Copilot</li><li>Azure API Management</li></ul></div>
+      <div><h3>Ship</h3><ul><li>Git, Azure DevOps</li><li>CI/CD</li><li>Agile / Scrum</li><li>Railway, AWS</li></ul></div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <h2>Interests</h2>
+    <p class="interests">AI-assisted development and how it changes the way software gets made. Multi-agent setups, prompt tuning, and small games. Deploying things to the cloud just to see how the pieces fit. And when I’m not building, playing video games.</p>
+  </section>
+
+  <section id="play">
+    <h2>Play <small>a leftover from PixelBattle</small></h2>
+    <div class="grid-wrap">
+      <div id="px" aria-label="Pixel grid"></div>
+      <p class="caption">Click a square. The live version retired, so this one is just for you.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Samuel Sawyer</span><span>Hillsborough, NC</span></div></footer>
+
+<script>
+(function(){
+  var g=document.getElementById('px');
+  // starting pattern: a rough "Q" on a 12x8 grid
+  var pat=[
+    "............",
+    "...######...",
+    "..##....##..",
+    "..##....##..",
+    "..##..#.##..",
+    "..##...###..",
+    "...######.#.",
+    "............"
+  ];
+  for(var r=0;r<8;r++){for(var c=0;c<12;c++){
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label','pixel '+(r+1)+','+(c+1));
+    if(pat[r].charAt(c)==='#')b.className='on';
+    b.addEventListener('click',function(){this.classList.toggle('on')});
+    g.appendChild(b);
+  }}
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
